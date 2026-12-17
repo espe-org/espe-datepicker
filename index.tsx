@@ -1,4 +1,5 @@
 import ActionSheet from "espe-actionsheet";
+import Modal from "espe-actionsheet/src/Modal";
 import SegmentedControl from "espe-datepicker/SegmentedControl";
 import moment from "moment";
 import type React from "react";
@@ -16,7 +17,6 @@ import {
   View,
 } from "react-native";
 import DeviceInfo from "react-native-device-info";
-import Modal from "react-native-modal";
 import { Picker } from "react-native-wheel-pick";
 
 type Mode = "date" | "time" | "datetime" | "workingdays" | "nodate";
@@ -1684,8 +1684,6 @@ const DatePicker: React.FunctionComponent<IDatePickerProps> = (props) => {
     <>
       {props.children ? props.children(showPicker) : null}
       <Modal
-        animationIn="slideInUp"
-        animationOut="slideOutDown"
         isVisible={isVisible}
         useNativeDriver
         onBackButtonPress={onCancel}

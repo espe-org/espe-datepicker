@@ -5,7 +5,7 @@ custom DatePicker
 ## Installation
 
 ```sh
-npm install espe-datepicker espe-actionsheet moment react-native-device-info react-native-modal react-native-wheel-pick
+npm install espe-datepicker espe-actionsheet moment react-native-device-info react-native-wheel-pick
 ```
 
 These are peer dependencies: the app must provide a single copy of each. A private copy of a
