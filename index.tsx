@@ -3,7 +3,7 @@ import Modal from "espe-actionsheet/src/Modal";
 import SegmentedControl from "espe-datepicker/SegmentedControl";
 import moment from "moment";
 import type React from "react";
-import { type ComponentRef, useEffect, useRef, useState } from "react";
+import { type ComponentRef, useContext, useEffect, useRef, useState } from "react";
 import {
   Appearance,
   Dimensions,
@@ -16,7 +16,10 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import DeviceInfo from "react-native-device-info";
+import {
+  initialWindowMetrics,
+  SafeAreaInsetsContext,
+} from "react-native-safe-area-context";
 import { Picker } from "react-native-wheel-pick";
 
 type Mode = "date" | "time" | "datetime" | "workingdays" | "nodate";
@@ -61,6 +64,8 @@ type IDatePickerModalProps = IDatePickerProps & {
 const DatePickerModal: React.FunctionComponent<IDatePickerModalProps> = (
   props,
 ) => {
+  const insets = useContext(SafeAreaInsetsContext);
+
   const Locale = {
     weekDayNamesShort: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
     locale: {
@@ -117,11 +122,13 @@ const DatePickerModal: React.FunctionComponent<IDatePickerModalProps> = (
     get isPad() {
       return this.windowWidth > 767 || this.mac;
     },
-    // Незнакомый библиотеке iPhone (getModel() отдаёт голое "iPhone") новее её
-    // списка, а все iPhone после SE 3 (2022) с чёлкой или Dynamic Island.
-    hasNotch:
-      DeviceInfo.hasNotch() ||
-      (Platform.OS === "ios" && DeviceInfo.getModel() === "iPhone"),
+    // iPhone и iPad без кнопки «Домой»: снизу полоска жеста
+    hasHomeIndicator:
+      Platform.OS === "ios" &&
+      Math.max(
+        insets?.bottom ?? 0,
+        initialWindowMetrics?.insets.bottom ?? 0,
+      ) > 0,
     windowWidth: Dimensions.get("window").width,
     windowHeight: Dimensions.get("window").height,
     dark: props.isDarkMode ?? Appearance.getColorScheme() === "dark",
@@ -169,7 +176,7 @@ const DatePickerModal: React.FunctionComponent<IDatePickerModalProps> = (
           (AppConfig.isPad ? 85 : 30),
         margin: 10,
         marginBottom:
-          AppConfig.hasNotch || AppConfig.isPad || AppConfig.android ? 24 : 0,
+          AppConfig.hasHomeIndicator || AppConfig.isPad || AppConfig.android ? 24 : 0,
       };
     },
 
